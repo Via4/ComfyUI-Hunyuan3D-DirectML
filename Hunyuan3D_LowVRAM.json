@@ -1,0 +1,462 @@
+{
+  "id": "c3d5e2e4-8c7f-4f7c-9ef6-7a5c20df5de8",
+  "revision": 0,
+  "last_node_id": 8,
+  "last_link_id": 7,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "Hy3D21LoadImageWithTransparency",
+      "pos": [
+        -1120,
+        1040
+      ],
+      "size": [
+        420,
+        480
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": []
+        },
+        {
+          "name": "mask",
+          "type": "MASK",
+          "links": null
+        },
+        {
+          "name": "image_with_alpha",
+          "type": "IMAGE",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "visualbruno/ComfyUI-Hunyuan3d-2-1",
+        "ver": "19e77b34abcadf80a782bc34ec447b8b366773d1",
+        "Node name for S&R": "Hy3D21LoadImageWithTransparency",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "input.png",
+        "image"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "Hy3D21VAELoader",
+      "pos": [
+        -700,
+        640
+      ],
+      "size": [
+        260,
+        58
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae_config",
+          "shape": 7,
+          "type": "HY3D21VAECONFIG",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "vae",
+          "type": "HY3DVAE",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "visualbruno/ComfyUI-Hunyuan3d-2-1",
+        "ver": "e439689e4b67fb2af5f487ee26ef3a710be92658",
+        "Node name for S&R": "Hy3D21VAELoader",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "hunyuan3d-vae-v2-1.ckpt"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "Hy3DMeshGenerator",
+      "pos": [
+        -680,
+        860
+      ],
+      "size": [
+        290,
+        154
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "latents",
+          "type": "HY3DLATENT",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "visualbruno/ComfyUI-Hunyuan3d-2-1",
+        "ver": "e439689e4b67fb2af5f487ee26ef3a710be92658",
+        "Node name for S&R": "Hy3DMeshGenerator",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "hunyuan3d-dit-v2-1.ckpt",
+        14,
+        3.5,
+        123456789,
+        "randomize",
+        "sdpa"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "Hy3D21VAEDecode",
+      "pos": [
+        -340,
+        820
+      ],
+      "size": [
+        290,
+        210
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "vae",
+          "type": "HY3DVAE",
+          "link": 1
+        },
+        {
+          "name": "latents",
+          "type": "HY3DLATENT",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "trimesh",
+          "type": "TRIMESH",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "visualbruno/ComfyUI-Hunyuan3d-2-1",
+        "ver": "e439689e4b67fb2af5f487ee26ef3a710be92658",
+        "Node name for S&R": "Hy3D21VAEDecode",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        1.0,
+        256,
+        64000,
+        0,
+        "dmc",
+        true,
+        false
+      ]
+    },
+    {
+      "id": 5,
+      "type": "Hy3D21PostprocessMesh",
+      "pos": [
+        -20,
+        820
+      ],
+      "size": [
+        320,
+        150
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "trimesh",
+          "type": "TRIMESH",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "trimesh",
+          "type": "TRIMESH",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "visualbruno/ComfyUI-Hunyuan3d-2-1",
+        "ver": "b25dbd8bc1adb6e1e699c3a2740d3a2358ee4752",
+        "Node name for S&R": "Hy3D21PostprocessMesh",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        true,
+        true,
+        false,
+        75000,
+        true
+      ]
+    },
+    {
+      "id": 6,
+      "type": "Hy3D21MeshlibDecimate",
+      "pos": [
+        320,
+        820
+      ],
+      "size": [
+        300,
+        360
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "trimesh",
+          "type": "TRIMESH",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "trimesh",
+          "type": "TRIMESH",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "visualbruno/ComfyUI-Hunyuan3d-2-1",
+        "ver": "da64c5d3337088d65802d6b78e689e00d1f3d1cd",
+        "widget_ue_connectable": {},
+        "Node name for S&R": "Hy3D21MeshlibDecimate"
+      },
+      "widgets_values": [
+        12,
+        75000,
+        0,
+        "None",
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        false,
+        false,
+        false,
+        false,
+        0,
+        false,
+        0
+      ]
+    },
+    {
+      "id": 7,
+      "type": "Hy3D21ExportMesh",
+      "pos": [
+        -360,
+        1120
+      ],
+      "size": [
+        260,
+        100
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "trimesh",
+          "type": "TRIMESH",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "glb_path",
+          "type": "STRING",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "aux_id": "visualbruno/ComfyUI-Hunyuan3d-2-1",
+        "ver": "b25dbd8bc1adb6e1e699c3a2740d3a2358ee4752",
+        "Node name for S&R": "Hy3D21ExportMesh",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "Hy21_low_vram",
+        "glb",
+        true
+      ]
+    },
+    {
+      "id": 8,
+      "type": "Preview3D",
+      "pos": [
+        -20,
+        1120
+      ],
+      "size": [
+        560,
+        520
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "camera_info",
+          "shape": 7,
+          "type": "LOAD3D_CAMERA",
+          "link": null
+        },
+        {
+          "name": "model_file",
+          "type": "STRING",
+          "widget": {
+            "name": "model_file"
+          },
+          "link": 7
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.3.41",
+        "Node name for S&R": "Preview3D",
+        "widget_ue_connectable": {},
+        "Camera Info": {
+          "position": {
+            "x": 1.8,
+            "y": 4.2,
+            "z": 7.5
+          },
+          "target": {
+            "x": 0.0,
+            "y": 2.3,
+            "z": 0.0
+          },
+          "zoom": 1,
+          "cameraType": "perspective"
+        }
+      },
+      "widgets_values": [
+        "Hy21_low_vram.glb",
+        ""
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      4,
+      0,
+      "HY3DVAE"
+    ],
+    [
+      2,
+      3,
+      0,
+      4,
+      1,
+      "HY3DLATENT"
+    ],
+    [
+      3,
+      1,
+      2,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      4,
+      0,
+      5,
+      0,
+      "TRIMESH"
+    ],
+    [
+      5,
+      5,
+      0,
+      6,
+      0,
+      "TRIMESH"
+    ],
+    [
+      6,
+      6,
+      0,
+      7,
+      0,
+      "TRIMESH"
+    ],
+    [
+      7,
+      7,
+      0,
+      8,
+      1,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ue_links": [],
+    "ds": {
+      "scale": 0.75,
+      "offset": [
+        1180,
+        -540
+      ]
+    },
+    "links_added_by_ue": [],
+    "frontendVersion": "1.37.11"
+  },
+  "version": 0.4
+}

@@ -1,0 +1,53 @@
+# Core ComfyUI
+comfyui-frontend-package==1.37.11
+comfyui-workflow-templates==0.8.27
+comfyui-embedded-docs==0.4.0
+torchsde
+
+# Core dependencies
+numpy>=1.26.4,<2.0
+einops
+transformers>=4.50.3
+tokenizers>=0.13.3
+sentencepiece
+safetensors>=0.4.2
+aiohttp>=3.11.8
+yarl>=1.18.0
+pyyaml==6.0.2
+Pillow
+scipy
+tqdm
+psutil
+alembic
+SQLAlchemy
+requests
+
+# Video processing
+av>=14.2.0
+
+# Optional core extras
+comfy-kitchen>=0.2.7
+kornia>=0.7.1
+spandrel
+pydantic~=2.0
+pydantic-settings~=2.0
+
+# Hunyuan3D + 3D stack
+trimesh
+pymeshlab
+pygltflib
+open3d==0.18.0
+omegaconf
+configargparse
+diffusers
+accelerate
+pytorch-lightning
+opencv-python==4.10.0.84
+opencv-python-headless==4.10.0.84
+onnxruntime-directml==1.18.1
+huggingface-hub
+scikit-image
+pybind11
+timm
+meshlib
+rembg==2.0.69
